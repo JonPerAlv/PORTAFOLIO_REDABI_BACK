@@ -1,46 +1,85 @@
-# REDABI — Backend API (Portfolio Edition)
+# REDABI — Enterprise Backend API (.NET 10 + OCR & Cloud Integration)
 
-API REST empresarial construida en **.NET 10 (ASP.NET Core)** con arquitectura en capas (**N-Tier**) para la gestión de productores, comunidades, parcelas, seguimiento vegetativo, validación documental con OCR (CURP/INE), integración con Google Drive y seguridad basada en JWT + 2FA.
+[![CI](https://github.com/JonPerAlv/PORTAFOLIO_REDABI_BACK/actions/workflows/ci.yml/badge.svg)](https://github.com/JonPerAlv/PORTAFOLIO_REDABI_BACK/actions/workflows/ci.yml)
+![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet&logoColor=white)
+![ASP.NET Core](https://img.shields.io/badge/ASP.NET%20Core-Web%20API-512BD4)
+![OCR](https://img.shields.io/badge/OCR-CURP%20%2F%20INE-0A66C2)
+![License](https://img.shields.io/badge/Edition-Sanitized%20Portfolio-2ea44f)
 
-> **Nota de portafolio:** Esta es una versión sanitizada para demostración técnica. Todas las cadenas de conexión, llaves privadas, licencias y secretos fueron removidos; utilice variables de entorno o `appsettings.Example.json` para su ejecución local.
+Enterprise REST API built with **.NET 10 (ASP.NET Core)** using an N-Tier architecture for a nationwide food-supply traceability and beneficiary management platform — covering producers, communities, agricultural plots, vegetative monitoring, **OCR validation of official IDs (CURP/INE)**, **Google Drive cloud storage**, and **JWT + 2FA security**.
 
-## Arquitectura de la Solución
+> **Portfolio Note:** This repository is a **sanitized public snapshot** of a production enterprise backend. Commit history is intentionally squashed, and all connection strings, private keys, licenses, and secrets were removed. Configure via environment variables or `REDABI.API/appsettings.Example.json` for local execution.
+
+---
+
+## Architecture Overview
+
+```mermaid
+flowchart LR
+    Client["Angular 19 SPA<br/>(PORTAFOLIO_REDABI_FRONT)"] -->|HTTPS + JWT + 2FA| API["REDABI.API<br/>Controllers, Security Headers,<br/>Swagger, Audit Trail"]
+    API --> BLL["REDABI.BLL<br/>Business Logic & Workflows"]
+    API -.-> IOC["REDABI.IOC<br/>Dependency Injection"]
+    BLL --> DAL["REDABI.DAL<br/>Repositories (SQL Server)"]
+    DAL --> DB[("Microsoft SQL Server")]
+    BLL --> OCR["Redabi.Curp<br/>OCR Engine (CURP / INE)"]
+    BLL --> Drive["Google Drive API<br/>(Service Account)"]
+    API --> Util["REDABI.Utility<br/>JWT, Token Renewal, SMTP 2FA,<br/>XSS Sanitizer, CSP/HSTS"]
+```
+
+### Solution Structure (`REDABI.sln`)
 
 ```text
 REDABI.sln
-├── REDABI.API            # Controladores REST, middlewares de seguridad, Swagger y configuración
-├── REDABI.BLL            # Lógica de negocio y servicios de aplicación
-├── REDABI.DAL            # Acceso a datos y repositorios (SQL Server)
-├── REDABI.DTO            # Objetos de transferencia de datos (contratos de entrada/salida)
-├── REDABI.Model          # Entidades de dominio
-├── REDABI.IOC            # Inyección de dependencias
-├── REDABI.Utility        # JWT, renovación de tokens, email SMTP, sanitización y cabeceras HTTP
-├── Redabi.Curp           # Motor de lectura y validación OCR de CURP/INE
-├── REDABI.Conversiones   # Conversión y generación de documentos
-└── REDABI.Tests          # Pruebas automatizadas
+├── REDABI.API            # REST controllers, security middlewares, Swagger & configuration
+├── REDABI.BLL            # Business logic and application services
+├── REDABI.DAL            # Data access and repositories (SQL Server)
+├── REDABI.DTO            # Data Transfer Objects (request/response contracts)
+├── REDABI.Model          # Domain entities
+├── REDABI.IOC            # Dependency Injection registrations
+├── REDABI.Utility        # JWT, token renewal, SMTP email/2FA, sanitization & security headers
+└── Redabi.Curp           # OCR extraction and validation engine for CURP / INE documents
 ```
 
-## Características Destacadas
+---
 
-- **Seguridad y Auditoría:** Autenticación JWT con middleware de renovación automática, 2FA por correo electrónico, filtro de sanitización de entradas, cabeceras de seguridad (CSP/HSTS) y bitácora de operaciones.
-- **Procesamiento Documental y OCR:** Extracción y validación automática de documentos oficiales (CURP e INE) con umbrales de confianza configurables.
-- **Integración Cloud:** Carga y organización estructurada de expedientes en Google Drive mediante Service Account (inyectada por variable de entorno).
-- **Reportes y Exportación:** Generación de constancias, anexos y reportes tabulares.
+## Key Technical Highlights
 
-## Configuración Local
+- **Enterprise Security & Auditing:** JWT authentication with automatic sliding token renewal middleware, email-based 2FA, input sanitization filter, HTTP security headers (CSP/HSTS), and full operation audit logging.
+- **Document Processing & OCR (`Redabi.Curp`):** Automated reading and validation of official identity documents (CURP and INE) with configurable confidence thresholds.
+- **Cloud Storage Integration:** Structured upload and folder organization of digital dossiers in Google Drive via Service Account credentials injected through environment variables.
+- **Reporting & Exports:** Automated generation of certificates, annexes, and tabular executive reports.
 
-1. Configurar `REDABI.API/appsettings.json` tomando como base `REDABI.API/appsettings.Example.json` (o usar User Secrets / variables de entorno):
-   - `ConnectionStrings:cadenaSQL` — Cadena de conexión a SQL Server.
-   - `Jwt:Key` y `settings:secretKey` — Clave secreta de al menos 32 caracteres.
-   - `Smtp:*` — Configuración del servidor de correo para 2FA y notificaciones.
-   - `GOOGLE_APPLICATION_CREDENTIALS_JSON` — Variable de entorno con el JSON de la cuenta de servicio (solo si se usa carga a Google Drive).
-   - `SYNCFUSION_LICENSE_KEY` — Variable de entorno opcional para generación de documentos con Syncfusion.
-2. Restaurar y ejecutar:
+---
+
+## Related Repositories
+
+- **Frontend (Angular 19 + RBAC/2FA):** [PORTAFOLIO_REDABI_FRONT](https://github.com/JonPerAlv/PORTAFOLIO_REDABI_FRONT)
+- **GitHub Profile & Full Portfolio:** [JonPerAlv](https://github.com/JonPerAlv)
+
+---
+
+## Local Setup
+
+### Prerequisites
+- [.NET 10 SDK](https://dotnet.microsoft.com/download)
+- Microsoft SQL Server (local or remote)
+
+### Steps
+1. Configure `REDABI.API/appsettings.json` using `REDABI.API/appsettings.Example.json` (or User Secrets / environment variables):
+   - `ConnectionStrings:cadenaSQL` — SQL Server connection string
+   - `Jwt:Key` & `settings:secretKey` — Secret key (minimum 32 characters)
+   - `Smtp:*` — SMTP settings for 2FA and notifications
+   - `GOOGLE_APPLICATION_CREDENTIALS_JSON` — Optional Service Account JSON for Google Drive uploads
+   - `SYNCFUSION_LICENSE_KEY` — Optional license key for Syncfusion document generation
+2. Restore and run:
    ```bash
-   dotnet restore
+   dotnet restore REDABI.sln
    dotnet run --project REDABI.API/REDABI.API.csproj
    ```
 
-## Repositorio Relacionado
+---
 
-- **Frontend (Angular 19):** [PORTAFOLIO_REDABI_FRONT](https://github.com/JonPerAlv/PORTAFOLIO_REDABI_FRONT)
+## Author
+
+**Jonathan Peralta** — Senior Full-Stack .NET & Angular Engineer | Technical Project Lead  
+[LinkedIn](https://www.linkedin.com/in/jonperalv) · [GitHub](https://github.com/JonPerAlv)
