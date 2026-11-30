@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MailKit" Version="4.16.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\REDABI.BLL\REDABI.BLL.csproj" />
+    <ProjectReference Include="..\REDABI.DAL\REDABI.DAL.csproj" />
+    <ProjectReference Include="..\REDABI.Utility\REDABI.Utility.csproj" />
+    <ProjectReference Include="..\Redabi.Curp\Redabi.Curp.csproj" />
+  </ItemGroup>
+
+</Project>
+

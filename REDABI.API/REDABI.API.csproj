@@ -1,0 +1,59 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Version>2026.11.27.001</Version>
+    <AssemblyVersion>2026.11.27.001</AssemblyVersion>
+    <FileVersion>2026.11.27.001</FileVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PublishReadyToRun>false</PublishReadyToRun>
+    <NoWarn>NU1605</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Utilidad\**" />
+    <Content Remove="Utilidad\**" />
+    <EmbeddedResource Remove="Utilidad\**" />
+    <None Remove="Utilidad\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Controllers\RMController.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="Acomodo.ts" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Google.Apis.Drive.v3" Version="1.74.0.4135" />
+    <PackageReference Include="MailKit" Version="4.16.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="9.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="9.0.0" />
+    <PackageReference Include="PdfPig" Version="0.1.16" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.2.1" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Templates\**">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </None>
+    <None Update="tessdata\**">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\REDABI.BLL\REDABI.BLL.csproj" />
+    <ProjectReference Include="..\REDABI.DTO\REDABI.DTO.csproj" />
+    <ProjectReference Include="..\REDABI.IOC\REDABI.IOC.csproj" />
+    <ProjectReference Include="..\REDABI.Utility\REDABI.Utility.csproj" />
+    <ProjectReference Include="..\Redabi.Curp\Redabi.Curp.csproj" />
+  </ItemGroup>
+
+</Project>
+
